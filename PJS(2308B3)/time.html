@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="time"></div>
+    <script>
+        //TimeOUT
+
+        // document.write("Welcome to Our Website<br>");
+        // setTimeout(()=>{
+        //     document.write("Hello<br>");
+        // }, 2000);
+        // document.write("Programming With JavaScript<br>");
+        console.log("Welcome to Our Website<br>");
+        setTimeout(()=>{
+            console.log("Hello<br>");
+        }, 2000);
+        console.log("Programming With JavaScript<br>");
+        
+        //TimeIntervals
+
+        // function demo(){
+        //     document.write("Programming with JavaScript<br>");
+        // }
+        // setInterval(demo,2000);
+
+    
+        setInterval(()=>{
+            let date= new Date();
+            document.getElementById("time").innerHTML=date;
+        },1000);
+    </script>
+</body>
+</html>

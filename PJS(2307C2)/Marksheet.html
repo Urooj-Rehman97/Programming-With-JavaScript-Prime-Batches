@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="marksheet.js"></script>
+    <style>
+        .main{
+            width:80%;
+            height:400px;
+            margin:auto;
+            display:flex;
+            justify-content: space-around;
+            margin-top: 50px;
+
+        }
+        .marks{
+            
+            height:400px;
+         
+        }
+        .result{
+      
+            height:400px;
+   
+        }
+        .mark1, .mark2, .mark3, .mark4, .mark5{
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .heading{
+            font-weight: bold;
+        }
+        table{
+            width:300px;
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">Grade Calculating Program</h1>
+    <div class="main">
+        <div class="marks">
+            <div class="mark1">
+            <label for="">Git and Github</label><br>
+            <input type="number" placeholder="Marks" id="mark1"><br>
+        </div>
+        <div class="mark2">
+            <label for="">XML & JSON</label><br>
+            <input type="number" placeholder="Marks" id="mark2"><br>
+        </div>
+        <div class="mark3">
+            <label for="">Programming with JavaScript</label><br>
+            <input type="number" placeholder="Marks" id="mark3"><br>
+        </div>
+        <div class="mark4">
+            <label for="">My SQL</label><br>
+            <input type="number" placeholder="Marks" id="mark4"><br>
+        </div>
+        <div class="mark5">
+            <label for="">Php</label><br>
+            <input type="number" placeholder="Marks" id="mark5"><br>
+        </div>
+        <button onclick="calculation()">Calculate</button>
+        </div>
+        <div class="result">
+            <table border="1" cellspacing="0" cellpadding="20px">
+                <tr>
+                    <td class="heading">Total Marks</td>
+                    <td>500</td>
+                </tr>
+                <tr>
+                    <td class="heading">Obtained Marks</td>
+                    <td id="obtain"></td>
+                </tr>
+                <tr>
+                    <td class="heading">Percentage</td>
+                    <td id="per"></td>
+                </tr>
+                <tr>
+                    <td class="heading">Grade</td>
+                    <td id="grade"></td>
+                </tr>
+                <tr>
+                    <td class="heading">remarks</td>
+                    <td id="remarks"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

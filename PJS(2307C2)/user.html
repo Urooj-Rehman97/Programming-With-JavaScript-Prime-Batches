@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            background-color: green;
+            color:white;
+        }
+        table{
+            width:900px;
+            text-align: center;
+        }
+        thead{
+            background-color: rgb(184, 243, 184);
+            color:green;
+        }
+        tbody{
+            background-color: rgb(200, 255, 200);
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">User's Personal Information</h1>
+    <table border="1" cellspacing="0" cellpadding="10px" align="center">
+        <thead>
+            <th>Profile</th>
+            <th>User Name</th>
+            <th>Age</th>
+            <th>Qualification</th>
+            <th>Phone No</th>
+            <th>Marital Status</th>
+        </thead>
+        <tbody id="output">
+
+        </tbody>
+    </table>
+    <script>
+        fetch("user.json")
+        .then(function(response){
+            return response.json();
+        })
+        .then(function(info){
+            // let store=document.querySelector("#output");
+            let result="";
+            for(user of info.Users){
+                result +=`
+                <tr>
+                <td><img src="${user.image}" width="100px" alt="profile"/></td>
+                <td>${user.name}</td>
+                <td>${user.age}</td>
+                <td>${user.qualification}</td>
+                <td>${user.phoneNo}</td>
+                <td>${user.maritalstatus}</td>
+                </tr>
+                `;
+                document.getElementById("output").innerHTML=result;
+            }
+        });
+    </script>
+</body>
+</html>

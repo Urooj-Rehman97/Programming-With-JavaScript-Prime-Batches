@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="marksheet.js"></script>
+    <title>Document</title>
+    <style>
+        *{
+            margin:0;
+        }
+        h1{
+            color:white;
+            background-color: green;
+        }
+        .main{
+            width:90%;
+            height:600px;
+            margin: auto;
+            display:flex;
+            justify-content: space-around;
+            align-items: center;
+            background-color: rgb(219, 252, 219);
+            margin-top: 20px;
+        }
+        .marks{
+            width:40%;
+            height:400px;
+            padding-left: 60px;
+
+        }
+        .result{
+            width:40%;
+            height:400px;
+
+        }
+        table{
+            width:400px;
+            height:400px;
+            /* text-align: center; */
+        }
+        td{
+            padding-left: 10px;
+        }
+        .display{
+            text-align: center;
+        }
+
+        button{
+            width:100px;
+            height:30px;
+            border-radius: 20px;
+            border:none;
+            background-color: green;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <h1 align="center">Online Grade Calculating Program</h1>
+    <div class="main">
+        <div class="marks">
+            <label for="">Git & Github:</label><br>
+            <input type="number" id="mark1"><br><br>
+            <label for="">Xml & JSON:</label><br>
+            <input type="number" id="mark2"><br><br>
+            <label for="">Programming with JavaScript:</label><br>
+            <input type="number" id="mark3"><br><br>
+            <label for="">My SQL:</label><br>
+            <input type="number" id="mark4"><br><br>
+            <label for="">Php:</label><br>
+            <input type="number" id="mark5"><br><br>
+            <button onclick="calculation()">Calculate</button>
+        </div>
+        <div class="result">
+            <table border="1" cellspacing="0">
+                <tr>
+                    <td>Total Marks</td>
+                    <td class="display">500</td>
+                </tr>
+                <tr>
+                    <td>Obtained Marks</td>
+                    <td class="display" id="obtain"></td>
+                </tr>
+                <tr>
+                    <td>Percentage</td>
+                    <td class="display" id="per"></td>
+                </tr>
+                <tr>
+                    <td>Grade</td>
+                    <td class="display" id="grade"></td>
+                </tr>
+                <tr>
+                    <td>Remarks</td>
+                    <td class="display" id="remarks"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

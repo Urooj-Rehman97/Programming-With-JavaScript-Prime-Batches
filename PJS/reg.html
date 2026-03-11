@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            color: rgb(177, 11, 11);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <form onsubmit="return func()">
+    <input type="text" placeholder="Username" id="username"><br>
+    <p id="usernameError"></p>
+    <input type="password" placeholder="password" id="password"><br>
+    <p id="passwordError"></p>
+    <input type="password" placeholder="confirmPassword" id="confirmPassword"><br>
+    <p id="confirmPasswordError"></p>
+    <input type="text" placeholder="email" id="email"><br>
+    <p id="emailError"></p>
+    <input id="submit" type="submit"/>
+</form>
+    <script>
+            //getting Element
+            var username = document.getElementById('username');
+            var password = document.getElementById('password');
+            var confirmPassword = document.getElementById('confirmPassword');
+            var email = document.getElementById('email');
+            password.addEventListener('keyup',function(e){
+                if(e.getModifierState("CapsLock")){
+                document.getElementById('passwordError').innerText = 'Caps lock is on';
+
+                }
+                else{
+                document.getElementById('passwordError').innerText = '';
+
+                }
+            })
+        function func(){
+            //Error Messages
+            var usernameError = document.getElementById('usernameError');
+            var passwordError = document.getElementById('passwordError');
+            var confirmPasswordError = document.getElementById('confirmPasswordError');
+            var emailError = document.getElementById('emailError');
+            //getting values
+            var usernameVal = username.value;
+            var passwordVal = password.value;
+            var confirmPasswordVal = confirmPassword.value;
+            var emailVal = email.value;
+            //All regex
+            var usernameReg = /^[a-z0-9]{3,15}/
+            var passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[*%&!@_#]).{8,16}$/
+            var emailReg = /^[A-Za-z0-9]+@[a-z]+.[a-z]{2,3}$/ 
+            var usernameTest = usernameReg.test(usernameVal);
+            var passwordTest = passwordReg.test(passwordVal);
+            var emailTest = emailReg.test(emailVal);
+            var confirmPasswordTest = confirmPasswordVal.match(passwordVal);
+            if(usernameTest){
+                document.getElementById('usernameError').innerText = '';
+            }
+            else{
+                document.getElementById('usernameError').innerText = 'Invalid Username ';
+                return false;
+            }
+            if(passwordTest){
+                document.getElementById('passwordError').innerText = '';
+            }
+            else{
+                document.getElementById('passwordError').innerText = 'Invalid password ';
+                return false;
+            }
+        }
+  
+    </script>
+</body>
+</html>

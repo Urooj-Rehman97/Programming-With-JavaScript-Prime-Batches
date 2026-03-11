@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <input type="button" id="wel" onclick="welcomeuser()" value="Click This">
+    <script>
+        function welcomeuser(){
+            var obj = new Worker("large.js");
+            obj.addEventListener("message", function(e){
+                alert("Completed "+e.data+ " iterations");
+            },false);
+            // alert("Welcome User");
+            obj.postMessage(10000000);
+        }
+        // for(i = 0 ; i<1000000000000 ; i++){
+        //     i+=1;
+        // }
+        // alert(i)
+    </script>
+</body>
+</html>

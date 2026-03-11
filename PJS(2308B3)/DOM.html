@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            color:red;
+            font-size: 14px;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" placeholder="User Name" id="name">
+    <p id="nameerror"></p>
+    <input type="email" placeholder="Enter your Email" id="email">
+    <p id="emailerror"></p>
+    <input type="password" placeholder="Enter your Password" id="pass">
+    <p id="passerror"></p>
+    <button onclick="validate()">Submit</button>
+
+    <script>
+        function validate(){
+            let username=document.getElementById("name").value;
+            let email=document.getElementById("email").value;
+            let password=document.getElementById("pass").value;
+            if(username== ""){
+                document.getElementById("nameerror").innerText="Must Enter your Username";
+            }else{
+                document.getElementById("nameerror").innerText="";
+
+            }
+            if(email== ""){
+                document.getElementById("emailerror").innerText="Must Enter your email address";
+            }else{
+                document.getElementById("emailerror").innerText="";
+
+            }
+            if(password== ""){
+                document.getElementById("passerror").innerText="Must Enter your Password";
+            }else{
+                document.getElementById("passerror").innerText="";
+
+            }
+        }
+    </script>
+</body>
+</html>

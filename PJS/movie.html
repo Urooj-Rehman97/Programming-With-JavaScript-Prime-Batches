@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .moviename{
+            width:80%;
+            height:100px;
+            margin:auto;
+            margin-top: 50px;
+          
+        }
+        input{
+            width:70%;
+            margin-left:160px ;
+            height:30px;
+        }
+        button{
+            margin-left:480px;
+            width:100px;
+            height:30px;
+            background-color: rgb(153, 107, 7);
+            color:white;
+            border-radius: 20px;
+        }
+        #details{
+            width:50%;
+            margin:auto;
+            text-align: center;
+        }
+        ul li{
+            list-style-type: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="moviename">
+        <input type="text" placeholder="Movie...." id="moviename"><br><br>
+        <button onclick="searchmovie()">Submit</button>
+    </div>
+    <div id="details">
+
+    </div>
+    <script>
+     function searchmovie (){
+        let search=document.getElementById("moviename").value;
+        fetch(`http://www.omdbapi.com/?t=${search}&apikey=deec4fd0`)
+        .then(response => response.json())
+        .then(data =>
+        {
+            var {Title, Year, Genre, Rated, Director, Released, Writer, Poster, Language}=data;
+            document.getElementById("details").innerHTML=`
+                <img src=${Poster} alt="Here is a poster of required movie"/>
+                <h2>${Title} (${Year})</h2>
+                <ul>
+                <li><strong>Released: </strong>${Released}</li>    
+                <li><strong>Director: </strong>${Director}</li>    
+                <li><strong>Writer: </strong>${Writer}</li>    
+                <li><strong>Rated: </strong>${Rated}</li>    
+                <li><strong>Genre: </strong>${Genre}</li>    
+                <li><strong>Language: </strong>${Language}</li>    
+                </ul>
+            `
+            
+        })
+     }
+    </script>
+</body>
+</html>

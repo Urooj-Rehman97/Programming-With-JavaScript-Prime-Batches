@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="emp"></p>
+    <script>
+        class employee{
+            constructor(fname,lname,desig){
+                this.fname = fname;
+                this.lname = lname;
+                this.desig = desig;
+            }
+            employeeDetail = () =>{
+                console.log("Employee Name is: "+this.fname+" "+this.lname+" Employee designation is :"+this.desig);
+            }
+        }
+        var emp = new employee("Adeen","Hussain","Ceo");
+        emp.employeeDetail();
+        var emp1 = new employee("zaeem","khan","Manager");
+        emp1.employeeDetail();
+    </script>
+</body>
+</html>

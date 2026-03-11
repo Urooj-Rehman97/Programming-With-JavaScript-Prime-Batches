@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            text-align: center;
+            background-color:green;
+            color:white;
+
+        }
+        table{
+            margin:auto;
+            width:800px;
+            text-align: center;
+        }
+        th{
+            background-color:rgb(179, 241, 179);
+            color:green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Users's Information</h1>
+    <table border="1" cellspacing="0" cellpadding="10px">
+        <thead>
+            <th>User Name</th>
+            <th>Age</th>
+            <th>Qualification</th>
+            <th>Contact No</th>
+        </thead>
+        <tbody id="output">
+
+        </tbody>
+    </table>
+    <script>
+        fetch("user.json")
+        .then(function(response){
+            return response.json()
+        })
+        .then(function(info){
+            // let placeholder=document.querySelector("#output");
+            let result="";
+            for(user of info.Users){
+                result+=`
+                <tr>
+                <td><img src="${user.Profile}" width="50px"/></td>
+                <td>${user.Name}</td>
+                <td>${user.Age}</td>
+                <td>${user.Qualification}</td>
+                <td>${user.PhoneNo}</td>
+                </tr>
+                `;
+            }
+            // placeholder.innerHTML=result;
+            document.getElementById("output").innerHTML=result;
+        })
+    </script>
+</body>
+</html>

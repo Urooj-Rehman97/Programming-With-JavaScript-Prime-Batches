@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <title>Non-Blocking Script</title>
+    
+</head>
+<body>
+
+    <p id="a1"></p>
+    <p id="a2"></p>
+    <p id="a3"></p>
+
+    <script>
+
+var sum=0;
+
+document.getElementById("a1").innerHTML="Hi";
+
+setTimeout(() => 
+{
+    for(var i=1;i<=100000000;i++)
+{
+    sum+=i;
+}
+document.getElementById("a2").innerHTML=sum;
+});
+
+document.getElementById("a3").innerHTML="bye";
+
+    </script>
+    
+</body>
+</html>

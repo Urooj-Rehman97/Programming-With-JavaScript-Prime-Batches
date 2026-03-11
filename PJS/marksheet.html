@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="marksheet.js"></script>
+    <style>
+        .main{
+            width:80%;
+            height:400px;
+            display:flex;
+            justify-content: space-around;
+            margin:auto;
+            /* font-weight: bold; */
+            background-color: rgb(215, 243, 215);
+            padding-top:50px;
+        }
+        h1{
+            background-color: black;
+            color:white;
+            
+        }
+        .mark1, .mark2, .mark3, .mark4, .mark5{
+            padding:5px;
+            font-weight: bold;
+    
+        }
+        button{
+            background-color: green;
+            color:white;
+            border:none;
+            width:120px;
+            height:30px;
+            border-radius: 20px;
+            margin-top: 10px;
+        }
+        table{
+            width:300px;
+            margin-top: 40px;
+        }
+        .heading{
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <h1 align="center">Grade Calculating</h1>
+    <div class="main">
+        <div class="forms">
+            <div class="mark1">
+                <label for="">Git and Github:</label><br>
+                <input type="number" placeholder="Marks" id="mark1">
+           </div>
+           <div class="mark2">
+               <label for="">XML & JSON:</label><br>
+               <input type="number" placeholder="Marks" id="mark2">
+           </div>           
+         <div class="mark3">
+               <label for="">Programming with JavaScript:</label><br>
+               <input type="number" placeholder="Marks" id="mark3"> 
+           </div>           
+        <div class="mark4">
+               <label for="">My SQL:</label><br>
+               <input type="number" placeholder="Marks" id="mark4">
+           </div>            
+           <div class="mark5">
+               <label for="">Php:</label><br>
+               <input type="number" placeholder="Marks" id="mark5">
+           </div>
+           <button onclick="calculate()">Calculate</button>
+        </div>
+        <div class="result">
+             <table border="1" cellspacing="0" cellpadding="10px">
+                <tr>
+                    <td class="heading">Total Marks</td>
+                    <td>500</td>
+                </tr>
+                <tr>
+                    <td class="heading">Obtained Marks</td>
+                    <td id="obtain"></td>
+                </tr>                
+                <tr>
+                    <td class="heading">Percentage</td>
+                    <td id="per"></td>
+                </tr>                
+                <tr>
+                    <td class="heading">Grade</td>
+                    <td id="grade"></td>
+                </tr>                
+                <tr>
+                    <td class="heading">Remarks</td>
+                    <td id="remarks"></td>
+                </tr>
+             </table>
+        </div>
+    </div>
+</body>
+</html>

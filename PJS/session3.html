@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .nav{
+            width: 100%;
+            height: 100px;
+            background-color: blue;
+            transition: .5s ease;
+            position: fixed;
+
+        }
+        .nav1{
+            position: fixed;
+            width: 100%;
+            height: 80px;
+            background-color: blueviolet;
+            transition: .5s ease;
+        }
+        section{
+            width: 100%;
+            height: 800px;
+            background-color:burlywood ;
+        }
+        .div1{
+            width: 100%;
+            height: 50px;
+            background-color: chartreuse;
+            position: fixed;
+            display: none;
+        }
+        .div2{
+            width: 100%;
+            height: 50px;
+            background-color: chartreuse;
+            position: fixed;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="div1"></div>
+    </nav>
+
+    <section></section>
+    <script>
+        var sum = 2+3;
+        var sum = 4+2;
+        console.log(sum);
+        let sub = 2-1;
+        sub = 3-4;
+        console.log(sub)
+        const mul = 3*2;
+        console.log(mul)
+
+        //fat arrow function
+
+        // function add(a,b){
+        //     console.log('This is the function');
+        //     console.log(a+b)
+        // }
+        // add(3,6)
+
+        add = () => console.log("Hello");
+        add()
+            window.addEventListener('scroll',function(event){
+                var nav = document.querySelector('nav');
+                var div1 = document.querySelector('div');
+                var win = window.scrollY>0;
+                nav.classList.toggle('nav1',win);
+                div1.classList.toggle('div2',win)
+            })
+    </script>
+</body>
+</html>

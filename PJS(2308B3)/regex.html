@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <input type="email" placeholder="Enter Email" id="email">
+     <p id="emailerror"></p>
+     <input type="password" placeholder="Password" id="password">
+     <p id="passerror"></p>
+     <button onclick="regex()">Submit</button>
+
+     <script>
+        function regex(){
+            let email=document.getElementById("email").value;
+            let password=document.getElementById("password").value;
+            let emailregex=/\w+@[a-z]+\.[a-z]{2,4}[\.[a-z]+]?/;
+            let passregex=/.{8,}/;
+            let demo=/[a-z]+/g;
+            let demo1=/\w+/i;
+            if(emailregex.test(email)){
+                document.getElementById("emailerror").innerText="";
+            }
+            else{
+                document.getElementById("emailerror").innerText="Invalid Email";
+
+            }
+            if(passregex.test(password)){
+                document.getElementById("passerror").innerText="";
+            }
+            else{
+                document.getElementById("passerror").innerText="Your password must contain 8 characters";
+
+            }
+        }
+     </script>
+</body>
+</html>

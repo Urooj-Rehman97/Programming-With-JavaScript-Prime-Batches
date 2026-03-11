@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            width: 100%;
+            border: 2px solid white;
+            border-collapse: collapse;
+        }
+        td{
+            background-color: black;
+            color: white;
+            border: 1px solid white;
+            padding: 2%;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="fname">
+    <input type="text" id="lname">
+    <input type="number" id="cnic">
+    <input type="date" id="date">
+    <button onclick="add()">Add</button>
+    <table id="data"></table>
+    <script>
+        var table = document.getElementById("data");
+        var fname1 = document.getElementById("fname");
+        var lname1 = document.getElementById("lname");
+        var cnic1 = document.getElementById("cnic");
+        var date1 = document.getElementById("date");
+        class createAccount{
+            constructor(fname,lname,Cnic,Date){
+                this.fname = fname;
+                this.lname = lname;
+                this.Cnic = Cnic;
+                this.Date = Date;
+            }
+            data = () =>{
+                var tr = document.createElement("tr");
+                tr.innerHTML = "<td>"+this.fname+"</td><td>"+this.lname+"</td><td>"+this.Cnic+"</td><td>"+this.Date+"</td>";
+                table.appendChild(tr);
+            }
+        }
+        add = () =>{
+            var Acc = new createAccount(fname1.value,lname1.value,cnic1.value,date1.value);
+            Acc.data();
+        }
+        
+    
+    </script>
+</body>
+</html>

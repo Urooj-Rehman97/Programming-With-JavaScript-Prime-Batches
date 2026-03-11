@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="validation.js"></script>
+    <title>Document</title>
+    <style>
+        p{
+            margin-top: 0px;
+            font-size: 14px;
+            color:red;
+        }
+    </style>
+</head>
+<body>
+ <input type="text" id="name" placeholder = "User name">
+ <p id="nameerror"></p>
+ <input type="email" id="email" placeholder = "Enter your email">
+ <p id="emailerror"></p>
+ <input type="password" id = "password" placeholder = "Enter your password">
+ <p id="passerror"></p>
+ <button onclick="val()">Submit</button>
+</body>
+
+<script>
+    function val(){
+        let username = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let emailregex = /\w+@[a-z]+\.[a-z]{2,4}[\.[a-z]+]?/;
+        let passregex = /.{8,}/;
+if(username == ""){
+    document.getElementById("nameerror").innerText = "Must enter your user name";
+}else{
+    document.getElementById("nameerror").innerText = "";
+}
+if(email == ""){
+    document.getElementById("emailerror").innerText = "Must enter your email address";
+}else if(emailregex.test(email)){
+    document.getElementById("emailerror").innerText = "";
+}else{
+    document.getElementById("emailerror").innerText = "Invalid Email";
+}
+if(password == ""){
+    document.getElementById("passerror").innerText = "Must Enter your password";
+}else if(passregex.test(password)){
+    document.getElementById("passerror").innerText = "";
+}else{
+    document.getElementById("passerror").innerText = "your password contain minimum 8 characters";
+}
+
+    }
+</script>
+</html>

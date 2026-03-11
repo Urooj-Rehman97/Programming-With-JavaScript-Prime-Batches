@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            margin-top: 0;
+            font-size: 14px;
+            color:red;
+        }
+    </style>
+</head>
+<body>
+        <!-- Form Validation using DOM -->
+        <h1>Form Validation Using DOM</h1>
+        <input type="text" placeholder="User Name" required id="name"><span id="nameerror"></span><br><br>
+        <!-- <p id="nameerror"></p> -->
+        <input type="email" placeholder="Enter Your Email" required id="email">
+        <p id="emailerror"></p>
+        <input type="submit" onclick="validate()">
+
+        <!-- Validation using Regular Expression -->
+        <h2>Validation Using Regular Expression</h2>
+    
+            <input type="email" placeholder="Enter your Email" id="gmail">
+            <p id="gmailerror"></p>
+            <input type="password" placeholder="Enter your Passwword" id="password">
+            <p id="passerror"></p>
+            <input type="submit" onclick="regex()">
+
+
+        <script>
+            //DOM Validation
+            function validate(){
+                let name=document.getElementById("name").value;
+                let email=document.getElementById("email").value;
+                let emailregex=/\w+@[a-z]+\.[a-z]{2,4}[\.[a-z]+]?/;
+                if(name==""){
+                    document.getElementById("nameerror").innerText="*";
+                }
+                else{
+                    document.getElementById("nameerror").innerText=" ";
+
+                }
+                if(email==""){
+                    document.getElementById("emailerror").innerText="Must enter your email address";
+                }
+                else{
+
+                    if(emailregex.test(email)){
+                    document.getElementById("emailerror").innerText="";
+                }
+                else{
+                    document.getElementById("emailerror").innerText="Your email Address is invalid check it";
+
+                }
+
+                }
+            }
+            //Regular Expression
+            function regex(){
+                let emailregex=/\w+@[a-z]+\.[a-z]{2,4}[\.[a-z]+]?/;
+                let passregex=/.{8,}/;
+                let gmail=document.getElementById("gmail").value;
+                let password=document.getElementById("password").value;
+                if(emailregex.test(gmail)){
+                    document.getElementById("gmailerror").innerText="";
+                }
+                else{
+                    document.getElementById("gmailerror").innerText="Your email Address is invalid check it";
+
+                }
+                if(passregex.test(password)){
+                    document.getElementById("passerror").innerText=" ";
+                }
+                else{
+                    document.getElementById("passerror").innerText="  Minimum * characters ";
+
+                }
+            }
+        </script>
+   
+</body>
+</html>

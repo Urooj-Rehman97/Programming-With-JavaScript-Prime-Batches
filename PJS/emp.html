@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="msg"></p>
+    <script>
+        var employee = {
+            fname :"Saba",
+            lname : "yasmeen",
+            designation : "Manager"
+        }
+        var x;
+        var text = "";
+        for(x in employee){
+            text += " "+employee[x];
+        }
+        document.getElementById("msg").innerText = text;
+    </script>
+</body>
+</html>

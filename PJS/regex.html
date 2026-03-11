@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            font-size: 14px;
+            color:red;
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Pattern matching/ Regex -->
+    <h1>Pattern Matching</h1>
+  <input type="text" placeholder="Enter your Email" id="email">
+  <p id="emailerror"></p>
+  <input type="password" placeholder="Enter Your password" id="password">
+  <p id="passerror"></p>
+  <input type="submit" onclick="validation()">
+    <!-- Confirm Password -->
+  <h1>Confirm Password</h1>
+  <label for="">Password</label><br>
+  <input type="password"><br><br>
+  <label for="">Confirm Password</label><br>
+  <input type="password"><br><br>
+  <input type="submit">
+
+  <script>
+    function validation(){
+        let emailregex=/\w+@[a-z]+\.[a-z]{2,4}[\.,[a-z]+]?/;
+        let passregex=/.{8,}/;
+    let email=document.getElementById("email").value;
+    let password=document.getElementById("password").value;
+    if(emailregex.test(email)){
+        document.getElementById("emailerror").innerText="";
+    }else{
+        document.getElementById("emailerror").innerText=" Your email address is ninvalid check it";
+
+    }
+    if(passregex.test(password)){
+        document.getElementById("passerror").innerText="";
+    }else{
+        document.getElementById("passerror").innerText=" Your password must contain atleast 8 characters which are letters, digits or special symbol";
+
+    }
+    }
+  </script>
+</body>
+
+</html>

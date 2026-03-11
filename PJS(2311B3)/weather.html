@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width:40%;
+            height:100px;
+            margin:auto;
+            margin-top:40px;
+
+        }
+        input{
+            width:90%;
+            height:40px;
+        }
+        .weather{
+            width:40%;
+            height:100px;
+            margin:auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <input type="text" id="location" placeholder="Enter location here...."><br><br>
+        <button onclick="weatherapi()">Show weather</button>
+    </div>
+   <div class="weather">
+    <h2 id="temp"></h2>
+    <h4 id="desc"></h4>
+    <img src="" alt="" id="icon">
+   </div>
+   
+   <script>
+    function weatherapi(){
+        let cityname = document.getElementById("location").value;
+        let apikey = "58677a1fb6112531429f169a070100b7";
+        fetch(`https://api.openweathermap.org/data/2.5/weather?q=${cityname}&appid=${apikey}`).then(response => response.json())
+        .then(data =>{
+            let temp = Math.round((data.main.temp) - 273);
+            let desc = data.weather[0].description;
+            let icon = data.weather[0].icon;
+
+            document.getElementById("temp").innerText = temp+"°C";
+            document.getElementById("desc").innerText = desc;
+            document.getElementById("icon").src = `https://openweathermap.org/img/w/${icon}.png`;
+
+        })
+
+    }
+   </script>
+</body>
+</html>

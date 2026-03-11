@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="inp">
+    <button id="btn" onclick="add()">Add</button>
+    <button id="btn1" onclick="dlt()">Delete</button>
+    <ol id="list">
+
+    </ol>
+    <script>
+        var list = document.getElementById("list");
+        var inp = document.getElementById("inp");
+        add = () =>{
+            var li = document.createElement('li');
+            var text = document.createTextNode(inp.value);
+            li.appendChild(text);
+            list.appendChild(li);
+        }
+        dlt = () =>{
+            var a = "saba"
+            list.removeChild(list);
+        }
+       
+    </script>
+</body>
+</html>

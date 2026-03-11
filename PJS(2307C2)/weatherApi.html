@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width:70%;
+            height:100px;
+            margin:auto;
+            margin-top:50px;
+        }
+        input{
+            width:50%;
+            margin-left:300px;
+            height:30px;
+            border:2px solid black;
+            border-radius: 10px;
+        }
+        button{
+            margin-left: 480px;
+            width:120px;
+            background-color: rgb(18, 67, 204);
+            color:white;
+            height:30px;
+            border:none;
+            border-radius: 10px;
+        }
+        .weather{
+            width:10%;
+            margin:auto;
+            margin-top: 10px;
+            /* display:flex;
+            justify-content: space-evenly; */
+        }
+        h2, h4, img{
+            margin:0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <input type="text" placeholder="Enter Location" id="location"><br><br>
+        <button onclick="getweather()">Submit</button>
+    </div>
+    <div class="weather">
+        <h2 id="temp"></h2>
+        <h4 id="description"></h4>
+        <img src="" alt="" id="icon">
+    </div>
+
+    <script>
+        function getweather(){
+            let apikey = "8874f77b4e7397e78aa0611c062ac999";
+            let searchterm=document.getElementById("location").value;
+            fetch(`https://api.openweathermap.org/data/2.5/weather?q=${searchterm}&appid=${apikey}`)
+            .then(response => response.json())
+            .then(data => 
+             {
+                let temp= Math.round((data.main.temp)-273);
+                let description=data.weather[0].description;
+                let icon=data.weather[0].icon;
+                document.getElementById("temp").innerText=temp+"°C";
+                document.getElementById("description").innerText=description;
+                document.getElementById("icon").src=`http://openweathermap.org/img/w/${icon}.png`;
+             }
+            );
+        }
+    </script>
+</body>
+</html>

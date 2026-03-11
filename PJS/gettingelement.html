@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p class="para" id="para1">This is a paragraph 0</p>
+    <p class="para">This is a paragraph 1</p>
+    <p class="para">This is a paragraph 2</p>
+    <p class="para">This is a paragraph 3</p>
+    <script>
+        console.log(document.getElementById("para1").innerText);
+        // var p = document.getElementsByTagName("p");
+        // console.log(p[2].innerText);
+        var p = document.getElementsByClassName("para");
+        console.log(p[0].innerHTML);
+    </script>
+</body>
+</html>

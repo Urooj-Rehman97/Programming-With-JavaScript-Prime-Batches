@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // let promise = new Promise(function(resolve,reject){
+        //     alert("Promise is fulfilled");
+        //     resolve(28);
+        // })
+
+        let p1 = new Promise(function(resolve,reject){
+            document.write("Promise is Pending");
+            setTimeout(function(){
+                // document.write("<h1>Promise is Fulfilled</h1>");
+                // resolve("<h2>Hello!!</h2>");
+                document.write("<h1>Sorry! Promise is rejected</h1>");
+                reject("Promise is rejected");
+            },5000);
+
+        })
+
+        p1.then(value=>{
+            document.write(value);
+        },error=>{
+          document.write(error);
+        })
+
+      
+    </script>
+</body>
+</html>

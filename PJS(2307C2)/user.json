@@ -1,0 +1,84 @@
+{
+    "Users":[
+        {
+            "name":"Asjad",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Hassan ",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Hanzala",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Wajeeh",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Hashir",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Asjad",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Hassan ",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Hanzala",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Wajeeh",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        },
+        {
+            "name":"Hashir",
+            "age":19,
+            "qualification":"under graduate",
+            "phoneNo":1234567890,
+            "maritalstatus":"single",
+            "image":"images/flower.jpg"
+        }
+    ]
+}

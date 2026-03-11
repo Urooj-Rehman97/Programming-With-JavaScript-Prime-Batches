@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            color:red;
+            margin-top: 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <input type="text" placeholder="Username" id="name">
+        <p id="nameerror"></p>
+        <input type="email" placeholder="Enter your Email" id="email">
+        <p id="emailerror"></p>
+        <input type="password" placeholder="Password" id="pass">
+        <p id="passerror"></p>
+        <input type="password" placeholder="Confirm password" id="cpass">
+        <p id="cpasserror"></p>
+        <button onclick="validation()">Submit </button>
+    </div>
+
+    <script>
+        function validation(){
+            let name=document.getElementById("name").value;
+        let email=document.getElementById("email").value;
+        let password=document.getElementById("pass").value;
+        let cpassword=document.getElementById("cpass").value;
+        let emailregex=/\w+@[a-z]+\.[a-z]{2,4}[\.[a-z]+]?/;
+        let passregex=/.{8,}/;
+
+        if(name==""){
+            document.getElementById("nameerror").innerText="Must Enter Your Name";
+        }
+        else{
+            document.getElementById("nameerror").innerText=" ";
+
+        }
+        if(email==""){
+            document.getElementById("emailerror").innerText="Must enter your email";
+        }
+        else{
+            if(emailregex.test(email)){
+                document.getElementById("emailerror").innerText="";
+
+            }else{
+                document.getElementById("emailerror").innerText="Enter valid Email Address";
+
+            }
+        }
+        if(password==""){
+            document.getElementById("passerror").innerText="Must Enter your password";
+        }else if(passregex.test(password)){
+            document.getElementById("passerror").innerText=" ";
+
+        }else{
+            document.getElementById("passerror").innerText="Password must contain atleast 8 characters";
+
+        }
+        if(cpassword==""){
+            document.getElementById("cpasserror").innerText="Please confirm your password";
+        }else if(cpassword==password){
+            document.getElementById("cpasserror").innerHTML="<span style='color:green'>password match</span>";
+
+        }else{
+            document.getElementById("cpasserror").innerText="Password doesn't match";
+
+        }
+        }
+
+    </script>
+</body>
+</html>

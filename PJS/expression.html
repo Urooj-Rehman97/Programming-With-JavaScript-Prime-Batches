@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input autocomplete="on" type="text" id="inp" placeholder="Username">
+    <p id="uname"></p>
+    <input type="password" id="password">
+    <p id="passworderror"></p>
+    <input type="text" id="email">
+    <p id="emailmsg"></p>
+    <button onclick="func()">Submit</button>
+    <script>
+         function func(){
+                var inp = document.getElementById('inp');
+                var password = document.getElementById('password');
+                var email = document.getElementById('email');
+                var para = document.getElementById('uname');
+                var passworderror = document.getElementById('passworderror');
+                var emailerror = document.getElementById('emailmsg');
+                var inpval = inp.value;
+                var passwordval = password.value;
+                var emailval = email.value;
+                var reg = /^[a-zA-Z0-9]{3,15}$/;
+                var passpattern = /(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%\&*.,_-]).{8,}/;
+                var emailverification = /^[a-z0-9]+@([a-z])+\.[a-z]{2,3}$/;
+                
+                var test = reg.test(inpval);
+                var passwordvalTest = passpattern.test(passwordval);
+                var emailTest = emailverification.test(emailval);
+                console.log(passwordvalTest)
+                if(test){
+                    para.innerText = '';
+                }
+                else{
+                    para.innerText = 'Invalid Username';
+
+                } 
+                if(passwordvalTest){
+                    passworderror.innerText = 'Perfect';
+                }
+                else{
+                    passworderror.innerText = 'Invalid password';
+
+                }
+                if(emailTest){
+                    emailerror.innerText = 'Perfect';
+                }
+                else{
+                    emailerror.innerText = 'Invalid email';
+
+                }
+
+
+            }
+        // var p = document.getElementById('p');
+        // var value = 'Aa0';
+        // // var patt1 = 'money'
+        // var inputTxt = "Do you have money?*/!@#$%";
+        // var srchpatt = /[^a-zA-Z0-9?/*!@#$]/g;
+        // console.log(srchpatt.source)
+
+        // var toWrite =inputTxt.match(srchpatt);
+        // if(toWrite){
+        //     // alert('yes')
+        // }
+        // var passcheck = /^[?=.*a-z]$/;
+        // var pass = passcheck.test(value)
+        // console.log(pass)
+
+        // var str = 'Hello! Good Morning!! How is the market 7 *?'
+        // var srch = /\O+/g;
+        // console.log(str.match(srch))
+            // var txt = "212"
+            // var r = /^[0-9]{3,}$/;
+            // var reg =/world/;
+            // var test = r.test(txt);
+            // var str = 'hello world';
+            // var checkexec = reg.exec(str)
+            // console.log(checkexec)
+            // console.log(test)
+
+           
+            
+    </script>
+</body>
+</html>

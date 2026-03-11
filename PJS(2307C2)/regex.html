@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        p{
+            color:red;
+            font-size: 14px;
+            margin-top: 0px;
+        }
+    </style>
+</head>
+<body>
+    <input type="email" placeholder="Enter your Email here..." id="email">
+    <p id="emailerror"></p>
+    <input type="password" placeholder="Enter your password here" id="pass">
+    <p id="passerror"></p>
+    <input type="password" placeholder="Confirm Password" id="cpass">
+    <p id="cpasserror"></p>
+    <button onclick="validate()">Submit</button>
+    <script>
+        function validate(){
+            let emailregex=/\w+@[a-z]+\.[a-z]{2,4}[\.[a-z]+]?/;
+        let passregex=/.{8,}/;
+        let email=document.getElementById("email").value;
+        let pass=document.getElementById("pass").value;
+        let cpass=document.getElementById("cpass").value;
+        if(email==""){
+            document.getElementById("emailerror").innerText="Must enter your email address";
+        } else if(emailregex.test(email)){
+            document.getElementById("emailerror").innerText="";
+
+        }else{
+            document.getElementById("emailerror").innerText="Enter valid email";
+
+        }
+        if(cpass==pass){
+            document.getElementById("cpasserror").innerHTML="<span style='color:green'>Password Match</span>"
+        }else{
+            document.getElementById("cpasserror").innerText="Password doesn't match";
+
+        }
+        }
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="timer"></div>
+    
+    <script>
+        // alert("Synchronous and Asynchronous");
+
+        //Settimeout
+
+        // setTimeout(function(){
+        //     alert("Synchronous and Asynchronous");
+
+        // }, 2000);
+
+        //Synchronous and Asynchronous
+    
+
+        document.write("Programming with JavaScript<br>");
+        let b = setTimeout(function(){
+            document.write("Synchronous and Asynchronous<br>")
+        }, 4000);
+        document.write("Second Last Lecture<br>");
+        document.write(b);
+
+        // Clear Timeout
+        let a = prompt("Do you want to continue timeout? Y/N");
+        if(a == 'N' || a =='n'){
+            clearTimeout(b);
+        }
+
+    
+
+        
+
+        //SetInterval
+
+        // setInterval(function(){
+        //     document.write("PJS<br>");
+        // }, 1000);
+
+        function timer(){
+            let currentdate = new Date();
+            document.getElementById("timer").innerText = currentdate;
+            // document.write(currentdate);
+
+        }
+
+        setInterval(timer,1000);
+
+    </script>
+</body>
+</html>

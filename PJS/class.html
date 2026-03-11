@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            background-color: black;
+            border: 1px solid white;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        td{
+            padding: 10px;
+            color: white;
+            border: 1px solid white;
+        }
+    </style>
+</head>
+<body>
+    <input id="name" type="text"><input id="cnic" type="text"><input id="date" type="text"><input id="camnt" type="text">
+    <button onclick="add()">click</button><button onclick="dlt()">delete</button>
+    <table id="data"></table>
+    <script>
+        var names = document.getElementById("name")
+        var cnic = document.getElementById("cnic")
+        var date = document.getElementById("date")
+        var camnt = document.getElementById("camnt")
+        var table = document.getElementById("data");
+        class employee{
+            constructor(firstName,lastName){
+                this.firstName = firstName;
+                this.lastName = lastName;
+            }
+            empName =() =>{
+                console.log("Employee Name is :"+this.firstName+" "+this.lastName)
+            }
+        }
+        var emp1 = new employee("Saba","Yasmneen");
+        console.log(emp1.empName())
+        var emp2 = new employee("Nimra","Khan");
+        console.log(emp2.empName())
+
+        class currentAccount{
+            constructor(Name,Cnic,Date,cAmnt){
+                this.Name = Name;
+                this.Cnic = Cnic;
+                this.Date = Date;
+                this.cAmnt = cAmnt;
+
+            }
+            append = () =>{
+                var tr = document.createElement('tr');
+                tr.innerHTML ="<td>"+this.Name+"</td><td>"+this.Cnic+"</td><td>"+this.Date+"</td><td>"+this.cAmnt+"</td>";
+                table.appendChild(tr);
+            }
+            delete = () =>{
+                table.removeChild(table.lastChild);
+            }
+        }
+        add = () =>{
+            var c1 = new currentAccount(naems.value,cnic.value,date.value,camnt.value);
+            c1.append();
+            // c1.add();
+        }
+        dlt = () =>{
+            var c1 = new currentAccount();
+            c1.delete();
+        }
+    </script>
+</body>
+</html>

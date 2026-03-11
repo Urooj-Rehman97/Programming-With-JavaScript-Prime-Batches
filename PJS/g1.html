@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="cities">
+    </p>
+    <script>
+        var txt = "";
+        var cities = ["Karachi","Swat","Murree","lahore"];
+        // for(x in cities){
+        //     txt += cities[x] + "<br>";
+        // }
+
+        cities.forEach(func);
+
+        function func(x){
+            txt = txt + x + "<br>"
+        }
+        document.getElementById("cities").innerHTML = txt;
+
+    </script>
+</body>
+</html>

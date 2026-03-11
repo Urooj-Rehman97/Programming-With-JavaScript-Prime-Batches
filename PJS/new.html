@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <pre>
+        using System;
+        using System.Collections.Generic;
+        using System.Linq;
+        using System.Text;
+        using System.Threading.Tasks;
+        
+        namespace NewFeature
+        {
+            class Book
+            {
+                public int Pages;
+            }
+            class Page : Book
+            {
+                public int pageNumber;
+            }
+            class Copy
+            {
+                public void Test(Book b1)
+                {
+                    switch (b1)
+                    {
+                        case Page p:
+                            Console.WriteLine("this is Page " + p.pageNumber);
+                            break;
+                        case Book bk:
+                            Console.WriteLine("This is Book " + bk.Pages);
+                            break;
+        
+                    }
+                }
+            }
+            class Program
+            {
+                public int Add()
+                {
+                    int Addition(int a , int b)
+                    {
+                        return a + b;
+                    }
+                    Console.WriteLine("Additon: "+ Addition(5, 4));
+                    Console.WriteLine("Additon: "+ Addition(6, 8));
+                    Console.WriteLine("Additon: "+ Addition(3, 8));
+                    return 0;
+                }
+                //Type  pattern
+                public void func(object item)
+                {
+                    if(item is string s)
+                    {
+                        Console.WriteLine(s);
+                    }
+                }
+                //constant pattern
+                public void Demo (object item)
+                {
+                    switch (item)
+                    {
+                        case 10:
+                            Console.WriteLine("It's Ten");
+                            break;
+                        default:
+                            Console.WriteLine("It is Something");
+                            break;
+                    }
+                }
+                static void Main(string[] args)
+                {
+                    Program p = new Program();
+                    //p.Add();
+                    //p.func(76);
+                    //p.Demo(11);
+                    Copy c = new Copy();
+                    Book b1 = new Book();
+                    b1.Pages = 100;
+                    Page page = new Page();
+                    page.pageNumber = 34;
+                    c.Test(b1);
+                    //Local Function
+                    
+                    //Pattern Matching
+                    //Binary literal
+        
+                    //int a = 490;
+                    //int b = 0X1EA; // = 490
+                    //int c = 1290;
+                    //int d = 0X50A;
+                    //byte byte11 = 0b00001111;
+                    //Console.WriteLine($"{byte11:X}");
+                    //Console.WriteLine(a+" "+b);
+                    //Console.WriteLine(c+" "+d);
+                    ////digit seperator
+        
+                    //var num = 2_456_876;
+                    //Console.WriteLine(num);
+        
+        
+                    Console.ReadKey();
+                }
+            }
+        }
+        
+
+    </pre>
+</body>
+</html>

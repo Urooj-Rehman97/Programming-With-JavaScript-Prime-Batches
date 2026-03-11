@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Form Validation using DOM</h1>
+    <!-- <form action="" > -->
+        <input type="text" placeholder="Enter User Name" id="username">
+        <p id="nameerror"></p>
+        <input type="email" name="" id="useremail" placeholder="Enter User Email">
+        <p id="emailerror"></p>
+        <input type="password" name="" id="userpassword" placeholder="Enter password">
+        <p id="passerror"></p>
+        <input type="submit" value="Submit" onclick="validation()">
+    <!-- </form> -->
+    <script>
+        function validation(){
+            let name = document.getElementById("username").value;
+            let email = document.getElementById("useremail").value;
+            let password = document.getElementById("userpassword").value;
+            let emailpattern = /\w+@[a-z]+\.[a-z]{2,4}[\.[a-z]+]?/;
+            if(name == "" || email == "" || password == "" || !(emailpattern.test(email)) ){
+                if(name == ""){
+                document.getElementById("nameerror").innerText = "Must Enter username";
+            }else{
+                document.getElementById("nameerror").innerText = "";
+
+            }
+            if(email == ""){
+                document.getElementById("emailerror").innerText = "Must Enter user email";
+            }else if(emailpattern.test(email)){
+                document.getElementById("emailerror").innerText = "";
+
+            }
+            else{
+                document.getElementById("emailerror").innerText = "Invalid Email";
+
+            }
+            if(password == ""){
+                document.getElementById("passerror").innerText = "Must Enter your password";
+                
+            }else{
+                document.getElementById("passerror").innerText = "";
+
+            }
+            }else{
+                location.href = "validation.html";
+            }
+           
+        }
+    </script>
+</body>
+</html>
